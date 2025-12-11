@@ -1098,30 +1098,6 @@
       </div>
     </section>
 
-    <!-- <section class="ftco-section ftco-no-pb ftco-no-pt">
-      <div class="container">
-      	<div class="row">
-	      	<div class="col-md-12">
-	      		<div class="bg-secondary w-100 rounded p-4">
-	        		<div class="row">
-			          <div class="col-md-7 d-flex align-items-center">
-			            <h2 class="mb-3 mb-sm-0" style="color:black; font-size: 18px;">Subcribe for our weekly tips</h2>
-			          </div>
-			          <div class="col-md-5 d-flex align-items-center">
-			            <form action="#" class="subscribe-form">
-			              <div class="form-group d-flex">
-			                <input type="text" class="form-control" placeholder="Enter email address">
-			                <input type="submit" value="Subscribe" class="submit px-3">
-			              </div>
-			            </form>
-			          </div>
-		          </div>
-			      </div>
-			    </div>
-			  </div>
-      </div>
-    </section> -->
-
     <footer class="footer">
       <div class="container">
         <div class="row justify-content-center">
@@ -1270,58 +1246,38 @@
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
     <script src="js/google-map.js"></script>
     <script src="js/main.js"></script>
-    <script>
-      document.getElementById("userNameDisplay").innerText =
-        localStorage.getItem("username");
-      document.getElementById("userName").innerText =
-        localStorage.getItem("username");
-    </script>
-    <!-- <script>
-    let user = JSON.parse(localStorage.getItem("userData"));
 
-    if (user) {
-        document.getElementById("displayName").innerText = user.name;
-    } else {
-        document.getElementById("displayName").innerText = "Guest";
-    }
-</script> -->
     <script>
-      let user = JSON.parse(localStorage.getItem("userData"));
+      // Fetch current logged-in user
+      const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
 
-      if (user) {
-        // Display username
-        document.getElementById("displayName").innerText = user.name;
-
-        // Hide login button
-        let loginBtn = document.querySelector('a.nav-link[href="login.html"]');
-        if (loginBtn) {
-          loginBtn.style.display = "none";
-        }
-      } else {
-        document.getElementById("displayName").innerText = "";
-      }
-    </script>
-    <script>
-      // User info fetch karo
-      const userData = JSON.parse(localStorage.getItem("userData"));
       const displayName = document.getElementById("displayName");
       const loginBtn = document.getElementById("loginBtn");
       const logoutBtn = document.getElementById("logoutBtn");
 
-      if (userData && userData.name) {
-        // User login hai
-        displayName.textContent = "Hello, " + userData.name;
-        loginBtn.style.display = "none";
-        logoutBtn.style.display = "inline-block";
+      if (loggedInUser && loggedInUser.name) {
+        // User is logged in
+        displayName.textContent = "Hello, " + loggedInUser.name;
+        if (loginBtn) loginBtn.style.display = "none";
+        if (logoutBtn) logoutBtn.style.display = "inline-block";
+      } else {
+        if (loginBtn) loginBtn.style.display = "inline-block";
+        if (logoutBtn) logoutBtn.style.display = "none";
+        displayName.textContent = "";
       }
 
-      // Logout ka logic
-      logoutBtn.addEventListener("click", () => {
-        localStorage.removeItem("userData"); // user data remove
-        displayName.textContent = "";
-        loginBtn.style.display = "inline-block"; // login button show
-        logoutBtn.style.display = "none"; // logout hide
-      });
+      // Logout logic
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", () => {
+          // Only remove logged-in session, not the userData
+          localStorage.removeItem("loggedInUser");
+          displayName.textContent = "";
+          if (loginBtn) loginBtn.style.display = "inline-block";
+          if (logoutBtn) logoutBtn.style.display = "none";
+          alert("You have been logged out!");
+          window.location.href = "login.html";
+        });
+      }
     </script>
   </body>
 </html>
