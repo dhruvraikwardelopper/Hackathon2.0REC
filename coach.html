@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Health Coach - Daily Checkup</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap + Icons -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Custom CSS -->
+    <style>
+      body {
+        background: #f1f5f9;
+        font-family: Poppins, sans-serif;
+      }
+
+      .container-box {
+        max-width: 550px;
+        margin: 40px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 25px;
+        font-weight: 600;
+      }
+
+      .section-title {
+        margin-top: 20px;
+        font-weight: bold;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 6px;
+        color: #444;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+
+      .row-flex {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .row-flex input {
+        flex: 1;
+      }
+
+      .btn-custom {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        border: none;
+        color: white;
+        font-size: 1rem;
+        border-radius: 8px;
+        margin-top: 15px;
+      }
+
+      #displayName {
+        color: #fff;
+        margin-right: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top Header -->
+    <div class="wrap bg-dark text-white py-2">
+      <div class="container d-flex justify-content-between">
+        <span>📞 +00 1234 567 | 📧 email@email.com</span>
+
+        <div>
+          <a href="#" class="text-white mx-2"><i class="fa fa-facebook"></i></a>
+          <a href="#" class="text-white mx-2"><i class="fa fa-twitter"></i></a>
+          <a href="#" class="text-white mx-2"
+            ><i class="fa fa-instagram"></i
+          ></a>
+        </div>
+      </div>
+    </div>
+
+    <nav
+      class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light"
+      id="ftco-navbar"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >Health<span>coach<i class="fa fa-leaf"></i></span
+        ></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#ftco-nav"
+          aria-controls="ftco-nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="fa fa-bars"></span> Menu
+        </button>
+        <div class="collapse navbar-collapse" id="ftco-nav">
+          <ul class="navbar-nav ml-auto">
+            <!-- <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+	        	<li class="nav-item active"><a href="about.html" class="nav-link">About</a></li>
+	        	<li class="nav-item"><a href="coach.html" class="nav-link">Coach</a></li>
+	        	<li class="nav-item"><a href="pricing.html" class="nav-link">Pricing</a></li>
+	        	<li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
+	          <li class="nav-item"><a href="success-stories.html" class="nav-link">Stories</a></li>
+	          <li class="nav-item"><a href="blog.html" class="nav-link">Blog</a></li>
+	          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li> -->
+            <!-- <li class="nav-item active"><a href="index.html" class="nav-link">Home</a></li>
+	        	<li class="nav-item"><a href="about.html" class="nav-link">Dashboard</a></li>
+	        	<li class="nav-item"><a href="coach.html" class="nav-link">Health Tracking</a></li>
+	        	<li class="nav-item"><a href="pricing.html" class="nav-link">Diet & Nutrition</a></li>
+	        	<li class="nav-item"><a href="services.html" class="nav-link">Reports / Insights</a></li>
+	          <li class="nav-item"><a href="success-stories.html" class="nav-link">Reminders</a></li>
+	          <li class="nav-item"><a href="blog.html" class="nav-link">Contact</a></li>
+	          <li class="nav-item"><a href="contact.html" class="nav-link">Login</a></li> -->
+            <li class="nav-item active">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
+            <li class="nav-item">
+              <a href="about.html" class="nav-link">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a href="coach.html" class="nav-link">Health Tracking</a>
+            </li>
+            <li class="nav-item">
+              <a href="pricing.html" class="nav-link">Diet & Nutrition</a>
+            </li>
+            <li class="nav-item">
+              <a href="services.html" class="nav-link">Reports / Insights</a>
+            </li>
+            <li class="nav-item">
+              <a href="success-stories.html" class="nav-link">Reminders</a>
+            </li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+            <span
+              id="displayName"
+              style="margin-top: 30px; margin-bottom: 30px; margin-right: 4px"
+            ></span>
+            <!-- <a href="login.html" id="loginBtn">Login</a>
+    <button id="logoutBtn"style=" display:none;">Logout</button> -->
+            <a
+              href="login.html"
+              id="loginBtn"
+              style="display: inline-block; margin-top: 30px; border: none"
+              >Login</a
+            >
+            <button
+              id="logoutBtn"
+              style="
+                display: none;
+                margin-top: 30px;
+                margin-bottom: 30px;
+                border: none;
+                background-color: red;
+                padding: 3px;
+                border-radius: 2px;
+              "
+            >
+              Logout
+            </button>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Form -->
+    <div class="container-box">
+      <h2>📝 Daily Health Checkup</h2>
+
+      <form id="healthForm">
+        <div class="section-title">👤 Personal Metrics</div>
+        <input name="name" placeholder="Your Name" />
+
+        <div class="row-flex">
+          <input type="number" name="weight" placeholder="Weight (kg)" />
+          <input type="number" name="height" placeholder="Height (cm)" />
+        </div>
+
+        <div class="section-title">🌿 Lifestyle & Habits</div>
+        <input
+          type="number"
+          name="water"
+          placeholder="💧 Water Intake (Liters)"
+        />
+        <input type="number" name="sleep" placeholder="😴 Sleep (Hours)" />
+        <input type="number" name="steps" placeholder="🏃 Steps Walked Today" />
+
+        <button class="btn-custom" type="submit">Save Daily Record</button>
+      </form>
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-10 col-lg-6">
+            <div class="subscribe mb-5">
+              <form action="#" class="subscribe-form">
+                <div class="form-group d-flex">
+                  <input
+                    type="text"
+                    class="form-control rounded-left"
+                    placeholder="Enter email address"
+                  />
+                  <input
+                    type="submit"
+                    value="Subscribe"
+                    class="form-control submit px-3"
+                  />
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 col-lg-5">
+            <div class="row">
+              <div class="col-md-12 col-lg-8 mb-md-0 mb-4">
+                <h2 class="footer-heading">
+                  <a href="#" class="logo">Health<span>care</span></a>
+                </h2>
+                <p>
+                  A small river named Duden flows by their place and supplies it
+                  with the necessary regelialia.
+                </p>
+                <a href="#"
+                  >read more <span class="ion-ios-arrow-round-forward"></span
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-8 col-lg-7">
+            <div class="row">
+              <div class="col-md-3 mb-md-0 mb-4 border-left">
+                <h2 class="footer-heading">Services</h2>
+                <ul class="list-unstyled">
+                  <li><a href="#" class="py-1 d-block">Balance Body</a></li>
+                  <li>
+                    <a href="#" class="py-1 d-block">Physical Activity</a>
+                  </li>
+                  <li><a href="#" class="py-1 d-block">Fitness Program</a></li>
+                  <li><a href="#" class="py-1 d-block">Healthy Food</a></li>
+                </ul>
+              </div>
+              <div class="col-md-3 mb-md-0 mb-4 border-left">
+                <h2 class="footer-heading">About</h2>
+                <ul class="list-unstyled">
+                  <li><a href="#" class="py-1 d-block">Staff</a></li>
+                  <li><a href="#" class="py-1 d-block">Team</a></li>
+                  <li><a href="#" class="py-1 d-block">Careers</a></li>
+                  <li><a href="#" class="py-1 d-block">Blog</a></li>
+                </ul>
+              </div>
+              <div class="col-md-3 mb-md-0 mb-4 border-left">
+                <h2 class="footer-heading">Resources</h2>
+                <ul class="list-unstyled">
+                  <li><a href="#" class="py-1 d-block">Security</a></li>
+                  <li><a href="#" class="py-1 d-block">Global</a></li>
+                  <li><a href="#" class="py-1 d-block">Charts</a></li>
+                  <li><a href="#" class="py-1 d-block">Privacy</a></li>
+                </ul>
+              </div>
+              <div class="col-md-3 mb-md-0 mb-4 border-left">
+                <h2 class="footer-heading">Social</h2>
+                <ul class="list-unstyled">
+                  <li><a href="#" class="py-1 d-block">Facebook</a></li>
+                  <li><a href="#" class="py-1 d-block">Twitter</a></li>
+                  <li><a href="#" class="py-1 d-block">Instagram</a></li>
+                  <li><a href="#" class="py-1 d-block">Google</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-5">
+          <div class="col-md-6 col-lg-8">
+            <p class="copyright">
+              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+              Copyright &copy;
+              <script>
+                document.write(new Date().getFullYear());
+              </script>
+              All rights reserved | This template is made with
+              <i class="fa fa-heart" aria-hidden="true"></i> by
+              <a href="#" target="_blank">Jugadu Coders</a>
+              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            </p>
+          </div>
+          <div class="col-md-6 col-lg-4 text-md-right">
+            <p class="mb-0 list-unstyled">
+              <a class="mr-md-3" href="#">Terms</a>
+              <a class="mr-md-3" href="#">Privacy</a>
+              <a class="mr-md-3" href="#">Compliances</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- <footer class="bg-dark text-white text-center py-3 mt-5">
+      Copyright ©
+      <script>
+        document.write(new Date().getFullYear());
+      </script>
+      Health Coach
+    </footer> -->
+
+    <!-- JS -->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+
+    <!-- Login/Logout Logic -->
+    <script>
+      const userData = JSON.parse(localStorage.getItem("userData"));
+      const displayName = document.getElementById("displayName");
+      const loginBtn = document.getElementById("loginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      if (userData && userData.name) {
+        displayName.textContent = "Hi, " + userData.name;
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+      } else {
+        displayName.textContent = "Guest";
+      }
+
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("userData");
+        location.reload();
+      });
+    </script>
+    <script>
+      document
+        .getElementById("healthForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault(); // Form submit refresh rokega
+
+          let formData = {
+            name: this.name.value,
+            weight: this.weight.value,
+            height: this.height.value,
+            water: this.water.value,
+            sleep: this.sleep.value,
+            steps: this.steps.value,
+            date: new Date().toLocaleDateString(),
+          };
+
+          // Save in localStorage
+          let records = JSON.parse(localStorage.getItem("dailyHealth")) || [];
+          records.push(formData);
+
+          localStorage.setItem("dailyHealth", JSON.stringify(records));
+
+          alert("Daily Health Record Saved Successfully!");
+          this.reset();
+        });
+    </script>
+  </body>
+</html>
